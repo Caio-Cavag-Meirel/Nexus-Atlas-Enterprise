@@ -1,4 +1,5 @@
 import { Feather } from "@expo/vector-icons";
+import { router } from "expo-router";
 import React, { useState } from "react";
 import {
   Platform,
@@ -13,6 +14,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useBottomTabBarHeight } from "@react-navigation/bottom-tabs";
 
 import Colors from "@/constants/colors";
+import { useAuth } from "@/context/auth";
 
 const C = Colors.dark;
 
@@ -72,6 +74,7 @@ function SettingRow({
 export default function SettingsScreen() {
   const insets = useSafeAreaInsets();
   const tabBarHeight = useBottomTabBarHeight();
+  const { user, logout } = useAuth();
   const topPad = Platform.OS === "web" ? Math.max(insets.top, 67) : insets.top;
   const bottomPad = Platform.OS === "web" ? 34 : tabBarHeight;
 
@@ -79,6 +82,11 @@ export default function SettingsScreen() {
   const [biometrics, setBiometrics] = useState(false);
   const [analytics, setAnalytics] = useState(true);
   const [darkMode, setDarkMode] = useState(true);
+
+  const handleLogout = async () => {
+    await logout();
+    router.replace("/login");
+  };
 
   return (
     <ScrollView
@@ -89,16 +97,21 @@ export default function SettingsScreen() {
       <Text style={styles.title}>Settings</Text>
 
       {/* Profile */}
-      <Pressable style={styles.profileCard}>
+      <View style={styles.profileCard}>
         <View style={styles.profileAvatar}>
-          <Text style={styles.profileAvatarText}>JD</Text>
+          <Text style={styles.profileAvatarText}>A</Text>
         </View>
         <View style={styles.profileInfo}>
-          <Text style={styles.profileName}>Jordan Davis</Text>
-          <Text style={styles.profileRole}>Enterprise Admin · NEXUS Atlas</Text>
+          <Text style={styles.profileName}>{user?.email ?? "Admin"}</Text>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 4, marginTop: 2 }}>
+            <Feather name="star" size={11} color={C.tint} />
+            <Text style={styles.profileRole}>{user?.plan ?? "Lifetime Elite"}</Text>
+          </View>
         </View>
-        <Feather name="chevron-right" size={16} color={C.textTertiary} />
-      </Pressable>
+        <View style={styles.lifetimeBadge}>
+          <Text style={styles.lifetimeText}>Vitalício</Text>
+        </View>
+      </View>
 
       {/* Account */}
       <Text style={styles.sectionLabel}>Account</Text>
@@ -133,7 +146,7 @@ export default function SettingsScreen() {
       </View>
 
       {/* Sign out */}
-      <Pressable style={({ pressed }) => [styles.signOutBtn, pressed && { opacity: 0.75 }]}>
+      <Pressable onPress={handleLogout} style={({ pressed }) => [styles.signOutBtn, pressed && { opacity: 0.75 }]}>
         <Feather name="log-out" size={16} color={C.danger} />
         <Text style={styles.signOutText}>Sign Out</Text>
       </Pressable>
@@ -171,10 +184,19 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  profileAvatarText: { fontFamily: "Inter_700Bold", fontSize: 16, color: "#fff" },
+  profileAvatarText: { fontFamily: "Inter_700Bold", fontSize: 16, color: C.background },
   profileInfo: { flex: 1 },
   profileName: { fontFamily: "Inter_600SemiBold", fontSize: 15, color: C.text },
-  profileRole: { fontFamily: "Inter_400Regular", fontSize: 12, color: C.textSecondary, marginTop: 2 },
+  profileRole: { fontFamily: "Inter_400Regular", fontSize: 12, color: C.textSecondary },
+  lifetimeBadge: {
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 8,
+    backgroundColor: `${C.tint}20`,
+    borderWidth: 1,
+    borderColor: C.borderGold,
+  },
+  lifetimeText: { fontFamily: "Inter_600SemiBold", fontSize: 11, color: C.tint },
   sectionLabel: {
     fontFamily: "Inter_600SemiBold",
     fontSize: 12,
