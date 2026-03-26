@@ -119,7 +119,7 @@ export default function SettingsScreen() {
         <SettingRow icon="user" label="Profile" sublabel="Manage your details" onPress={() => {}} />
         <SettingRow icon="shield" iconColor={C.success} label="Security" sublabel="Password & 2FA" onPress={() => {}} />
         <SettingRow icon="bell" iconColor={C.warning} label="Notifications" toggle toggleValue={notifications} onToggle={setNotifications} />
-        <SettingRow icon="fingerprint" iconColor={C.accent} label="Biometric Login" toggle toggleValue={biometrics} onToggle={setBiometrics} last />
+        <SettingRow icon="shield" iconColor={C.accent} label="Biometric Login" toggle toggleValue={biometrics} onToggle={setBiometrics} last />
       </View>
 
       {/* Appearance */}
