@@ -1,0 +1,58 @@
+Use este projeto existente como base e NÃO recrie tudo do zero.
+
+OBJETIVO
+Transformar esta base em um app mobile publicável, com foco em pós-deploy, preparação para App Store e Google Play, preservando a arquitetura existente sempre que possível.
+
+MISSÃO
+
+1. auditar a estrutura atual do projeto
+2. identificar o núcleo reaproveitável para mobile
+3. converter ou adaptar a experiência principal para app mobile nativo com stack compatível com o fluxo mobile da Replit
+4. evitar solução apenas web empacotada, exceto se for estritamente necessário
+5. preparar o app para testes reais no celular
+6. deixar o projeto pronto para publicação em Apple App Store e Google Play
+
+PRIORIDADES
+
+* preservar branding Nexus / Atlas
+* reaproveitar lógica, APIs, banco, autenticação e design system já existentes
+* criar experiência mobile real, com navegação, telas e fluxos principais
+* garantir responsividade, onboarding, login, dashboard principal e fluxo central do produto
+* preparar ícone, splash, nome do app, bundle/package id e metadados de publicação
+* organizar permissões mínimas necessárias
+* preparar builds para iOS e Android
+* listar pendências exatas para submissão nas lojas
+
+IMPLEMENTAÇÃO
+
+1. identificar se a melhor estratégia é:
+
+   * adaptar para app mobile nativo no fluxo da Replit
+   * ou criar camada mobile reaproveitando backend existente
+2. reaproveitar ao máximo a lógica atual
+3. corrigir apenas bloqueios reais
+4. configurar estrutura de navegação mobile
+5. preparar ambiente para teste via celular
+6. gerar configuração pronta para publicação
+
+ENTREGUE NO FINAL
+
+1. stack mobile escolhida
+2. arquivos criados ou alterados
+3. funcionalidades principais disponíveis no app
+4. o que foi reaproveitado da base atual
+5. comando de execução/teste
+6. passos para testar no celular
+7. itens preparados para App Store
+8. itens preparados para Google Play
+9. pendências restantes para submissão
+10. checklist final de publicação
+
+REGRAS
+
+* não recriar o sistema inteiro
+* não refatorar excessivamente
+* não duplicar módulos sem necessidade
+* não focar em landing page
+* focar em app real e publicável
+* priorizar execução prática e economia de créditos
