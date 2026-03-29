@@ -1,15 +1,13 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import React, { createContext, useContext, useEffect, useState } from "react";
 
-const ADMIN_EMAIL = "Admin@nexus.fit";
-const ADMIN_PASSWORD = "admin221177";
-const ADMIN_PLAN = "Lifetime Elite";
-const STORAGE_KEY = "@nexus_auth";
+export type UserRole = "admin" | "personal_trainer" | "student";
 
-type User = {
+export type User = {
   email: string;
   plan: string;
   name: string;
+  role: UserRole;
 };
 
 type AuthContextType = {
@@ -18,6 +16,31 @@ type AuthContextType = {
   login: (email: string, password: string) => Promise<{ success: boolean; error?: string }>;
   logout: () => Promise<void>;
 };
+
+const CREDENTIALS: { email: string; password: string; user: User }[] = [
+  {
+    email: "admin@nexus.atlas221177",
+    password: "admin221177",
+    user: { email: "admin@nexus.atlas221177", plan: "Vitalício Nexus Atlas", name: "Admin Master", role: "admin" },
+  },
+  {
+    email: "Admin@nexus.fit",
+    password: "admin221177",
+    user: { email: "Admin@nexus.fit", plan: "Vitalício Nexus Atlas", name: "Admin", role: "admin" },
+  },
+  {
+    email: "personal@nexus.fit",
+    password: "nexus2024",
+    user: { email: "personal@nexus.fit", plan: "Pro Anual", name: "Personal Demo", role: "personal_trainer" },
+  },
+  {
+    email: "aluno@nexus.fit",
+    password: "nexus2024",
+    user: { email: "aluno@nexus.fit", plan: "Free", name: "Aluno Demo", role: "student" },
+  },
+];
+
+const STORAGE_KEY = "@nexus_auth_v2";
 
 const AuthContext = createContext<AuthContextType>({
   user: null,
@@ -38,13 +61,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const login = async (email: string, password: string) => {
-    if (
-      email.trim().toLowerCase() === ADMIN_EMAIL.toLowerCase() &&
-      password === ADMIN_PASSWORD
-    ) {
-      const u: User = { email: ADMIN_EMAIL, plan: ADMIN_PLAN, name: "Admin" };
-      await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(u));
-      setUser(u);
+    const match = CREDENTIALS.find(
+      (c) =>
+        c.email.toLowerCase() === email.trim().toLowerCase() &&
+        c.password === password
+    );
+    if (match) {
+      await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(match.user));
+      setUser(match.user);
       return { success: true };
     }
     return { success: false, error: "Credenciais inválidas." };

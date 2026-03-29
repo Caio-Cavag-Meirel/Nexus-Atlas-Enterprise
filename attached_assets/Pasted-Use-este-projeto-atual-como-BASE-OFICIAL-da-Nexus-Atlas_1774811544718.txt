@@ -1,0 +1,718 @@
+Use este projeto atual como BASE OFICIAL da Nexus Atlas já em produção.
+
+IMPORTANTE:
+Este NÃO é um pedido para criar um projeto do zero.
+Este é um pedido para EVOLUIR, ENDURECER, CORRIGIR, CONSOLIDAR e REFINAR uma base já existente em produção, preservando o máximo possível do que já funciona, sem regressões, sem simplificações indevidas, sem descaracterizar a identidade do produto e sem quebrar fluxos existentes.
+
+OBJETIVO CENTRAL:
+Transformar a base atual em uma versão premium definitiva, APP-FIRST, coesa, robusta, utilizável, estável, segura, integrada e pronta para continuidade séria em produção, com foco real no uso recorrente via smartphone, mas mantendo ótima experiência web.
+
+REGRA PRINCIPAL DE EXECUÇÃO:
+Antes de alterar qualquer módulo, analisar a estrutura atual do projeto, identificar o que já existe, preservar o que está funcional e então:
+
+* corrigir o que estiver quebrado;
+* completar o que estiver incompleto;
+* endurecer o que estiver frágil;
+* integrar o que estiver solto;
+* reorganizar o que estiver confuso;
+* elevar o nível do que já existe sem destruir a base atual.
+
+NÃO:
+
+* não recomeçar do zero;
+* não reduzir a plataforma para landing page;
+* não apagar módulos centrais;
+* não trocar a identidade premium do produto;
+* não substituir arquitetura útil por simplificação rasa;
+* não criar apenas mock visual;
+* não quebrar rotas, auth, billing, dashboards ou integrações existentes;
+* não remover funcionalidades existentes só porque precisam de ajuste.
+
+==================================================
+
+1. DIREÇÃO DE PRODUTO: APP-FIRST DE VERDADE
+   ==================================================
+
+Esta versão deve ser pensada como APP-FIRST real, e não apenas mobile-friendly.
+
+Isso significa:
+
+* priorizar o smartphone como ambiente principal de uso;
+* estruturar navegação, onboarding, scanner, dashboard, acompanhamento, ações rápidas e fluxos recorrentes pensando primeiro no celular;
+* garantir que os fluxos principais possam ser executados no mobile com poucos toques;
+* fazer com que o desktop/web funcione como extensão robusta do app, útil para gestão, leitura, operação ampliada, biblioteca e administração;
+* toda decisão de UX, layout, estados, hierarquia visual e comportamento deve partir da lógica de uso recorrente no smartphone.
+
+ARQUITETURA ALVO DENTRO DA BASE ATUAL:
+Sem destruir a base atual, orientar a estrutura para um modelo conceitual compatível com:
+
+* mobile como núcleo de uso recorrente;
+* web como camada complementar de gestão, leitura, análise, administração e biblioteca;
+* backend centralizado;
+* módulos e packages compartilhados para auth, billing, scanner, IA Atlas, uploads, domínio, tipos, conteúdo autoral e UI;
+* preparação para evolução futura como app real, PWA ou camada híbrida, sem travar o projeto atual.
+
+==================================================
+2. POSICIONAMENTO DEFINITIVO DO PRODUTO
+=======================================
+
+A Nexus é uma plataforma focada principalmente em PERSONAL TRAINERS.
+
+A proposta central da Nexus é dupla:
+
+1. ser uma ferramenta prática, premium e inteligente para que personal trainers cuidem melhor dos seus alunos, com mais organização, acompanhamento, prescrição, análise, gestão e inteligência aplicada;
+2. ser um ecossistema acadêmico e técnico para que esses profissionais adquiram mais conhecimento, se atualizem constantemente e se tornem ainda mais completos, confiáveis e diferenciados no mercado.
+
+PORTANTO:
+
+* o público principal da Nexus é o personal trainer;
+* o aluno existe dentro do ecossistema, mas não é o centro do produto;
+* toda a arquitetura da informação, copy, roles, menus, dashboards, pricing, permissões, onboarding e navegação devem refletir isso.
+
+A plataforma deve comunicar:
+
+* ciência aplicada;
+* profissionalismo;
+* sofisticação;
+* clareza;
+* praticidade real;
+* utilidade recorrente no dia a dia do personal trainer.
+
+==================================================
+3. ROLES, PERMISSÕES E EXPERIÊNCIA POR PERFIL
+=============================================
+
+A plataforma deve ter experiência claramente diferente por role.
+
+ROLES PRINCIPAIS:
+
+* admin
+* personal_trainer / coach / professional
+* student / aluno
+* opcionalmente moderator, se já existir
+
+A) ADMIN
+
+* acesso total ao sistema;
+* visão global de usuários, planos, billing, integrações, conteúdo, uploads, logs, scanner, módulos e configurações;
+* dashboard administrativo robusto;
+* acesso vitalício total;
+* credenciais admin master corretas e consistentes.
+
+B) PERSONAL TRAINER / PROFISSIONAL
+Este é o usuário central do produto.
+Esse deve ser o dashboard principal depois do admin.
+
+O personal deve ter acesso a:
+
+* dashboard profissional premium;
+* gestão de alunos;
+* anamnese;
+* prescrição;
+* treinos;
+* progresso e performance;
+* check-ins;
+* biblioteca técnica;
+* conteúdos acadêmicos;
+* atualizações científicas;
+* scanner;
+* IA Atlas;
+* uploads relevantes;
+* ferramentas de acompanhamento;
+* recursos de organização profissional;
+* área de evolução técnica/acadêmica.
+
+A experiência do personal deve transmitir:
+
+* autoridade;
+* eficiência;
+* profundidade técnica;
+* produtividade;
+* ciência aplicada;
+* alta utilidade prática.
+
+C) ALUNO
+O aluno deve ter uma visualização simples da plataforma.
+
+IMPORTANTE:
+O aluno NÃO deve visualizar conteúdos acadêmicos avançados da musculação nem módulos técnicos voltados ao profissional.
+
+O dashboard do aluno deve ser focado em:
+
+* treino atual;
+* progresso;
+* orientações;
+* aderência;
+* acompanhamento;
+* rotina;
+* interface intuitiva e leve.
+
+O aluno NÃO deve ter acesso a:
+
+* áreas administrativas;
+* módulos técnicos de prescrição profissional;
+* conteúdos acadêmicos avançados;
+* configurações sensíveis;
+* estruturas complexas de gestão profissional.
+
+O aluno deve possuir PLANO FREE.
+
+IMPLEMENTAR E REFORÇAR:
+
+* dashboard por role;
+* navegação por role;
+* menus por role;
+* visibilidade por role;
+* permissões por role;
+* rotas protegidas por role;
+* componentes e quick actions por role;
+* esconder completamente áreas não pertinentes.
+
+==================================================
+4. HARDENING REAL DE AUTH, ROLE E ADMIN
+=======================================
+
+Não basta proteger visualmente. A proteção deve ser real.
+
+OBRIGATÓRIO:
+
+* ProtectedRoute para usuários autenticados;
+* AdminRoute para admin;
+* RoleRoute ou equivalente para segmentação entre personal e aluno;
+* impedir acesso indevido a /admin/*;
+* impedir acesso do aluno a áreas de personal;
+* impedir acesso de usuários comuns a conteúdo administrativo;
+* esconder navegação inadequada no front;
+* reforçar tudo também com Supabase, policies, tabelas e queries.
+
+REVISAR:
+
+* app_role;
+* roles existentes;
+* profiles;
+* policies;
+* guards de rota;
+* visibilidade de módulos;
+* consultas críticas;
+* sidebars;
+* tabs;
+* bottom navigation;
+* dados administrativos;
+* limites por plano.
+
+CORRIGIR A FUNÇÃO setup-admin:
+
+* revisar seed/admin master;
+* corrigir inconsistências;
+* garantir criação correta do admin;
+* garantir atribuição correta de role admin;
+* padronizar o email admin corretamente:
+  admin@nexus.atlas221177
+* padronizar senha e fluxo com consistência;
+* garantir acesso vitalício total ao admin master.
+
+==================================================
+5. DASHBOARDS POR ROLE, AGORA COM LÓGICA OPERACIONAL REAL
+=========================================================
+
+Criar ou refinar dashboards distintos, sem destruir a base atual.
+
+DASHBOARD ALUNO:
+
+* visão do dia;
+* treino atual;
+* progresso recente;
+* aderência semanal;
+* próximos passos;
+* orientações simples;
+* comunicação leve e prática.
+
+DASHBOARD PERSONAL TRAINER:
+
+* alunos ativos;
+* adesão média;
+* check-ins pendentes;
+* prescrições para revisar;
+* alertas de baixa consistência;
+* quick actions profissionais;
+* insights da carteira;
+* produtividade;
+* IA Atlas;
+* scanner;
+* atalhos para gestão diária.
+
+DASHBOARD ADMIN:
+
+* crescimento da base;
+* assinaturas;
+* status dos planos;
+* saúde do sistema;
+* integrações;
+* uploads;
+* conteúdos;
+* observabilidade;
+* auditoria;
+* status operacional.
+
+==================================================
+6. WORKFLOW REAL DO PERSONAL TRAINER
+====================================
+
+O sistema deve refletir o workflow operacional real do profissional.
+
+IMPLEMENTAR OU REFORÇAR ESTE CICLO:
+
+1. criar aluno;
+2. revisar onboarding;
+3. revisar anamnese;
+4. gerar plano base;
+5. editar prescrição;
+6. acompanhar check-ins;
+7. revisar métricas;
+8. ajustar prescrição;
+9. enviar feedback;
+10. acompanhar adesão;
+11. iterar semanalmente.
+
+FERRAMENTAS OBRIGATÓRIAS DO PERSONAL:
+
+* lista de alunos;
+* status de adesão;
+* prescrições ativas;
+* check-ins;
+* histórico de revisões;
+* observações privadas;
+* alertas de inconsistência;
+* duplicação/edição de planos;
+* visão prática de acompanhamento.
+
+==================================================
+7. ONBOARDING INTELIGENTE COMO MOTOR DE PERSONALIZAÇÃO
+======================================================
+
+Implementar ou aprimorar onboarding app-first, com foco em personalização real do sistema.
+
+O onboarding deve captar, no mínimo:
+
+* role do usuário;
+* objetivo principal;
+* disponibilidade semanal;
+* equipamentos disponíveis;
+* restrições/lesões;
+* foco corporal;
+* experiência de treino;
+* familiaridade com RIR/RPE;
+* tolerância de volume;
+* preferências operacionais.
+
+Esse onboarding deve gerar perfis estruturados como:
+
+* technical_profile
+* risk_profile
+* goal_profile
+* availability_profile
+* prescription_profile
+
+Esses perfis devem influenciar:
+
+* experiência inicial;
+* dashboard;
+* Atlas;
+* sugestões;
+* recomendação de fluxos;
+* estrutura do acompanhamento;
+* configuração inicial do sistema.
+
+==================================================
+8. PLANOS, PREÇOS E BILLING
+===========================
+
+Atualizar todos os valores dos planos:
+
+* reduzir R$ 10 em cada plano mensal atualmente existente;
+* adicionar opção anual em cada plano;
+* o valor anual deve ser igual a 10x o valor do plano mensal correspondente.
+
+Exemplo:
+Se o mensal for R$ 49, o anual deve ser R$ 490.
+
+FAZER ISSO EM TODO O SISTEMA:
+
+* pricing;
+* plans;
+* billing;
+* checkout;
+* comparativos;
+* labels;
+* CTAs;
+* textos;
+* seeds;
+* configs;
+* tabelas e metadados;
+* integrações de cobrança;
+* webhooks relacionados, se existirem.
+
+PLANO FREE:
+
+* o aluno deve possuir plano free;
+* esse plano deve existir claramente no sistema;
+* deve ter limites coerentes;
+* deve funcionar como porta de entrada;
+* deve ter experiência simples e bem resolvida.
+
+PLANOS PROFISSIONAIS:
+
+* devem ser claramente voltados ao personal trainer;
+* devem existir em mensal e anual;
+* devem ter benefícios coerentes;
+* devem respeitar os limites, recursos e permissões esperados.
+
+PADRONIZAR:
+
+* plano Vitalício Nexus Atlas;
+* plano admin;
+* plano free aluno;
+* planos profissionais pagos;
+* nomenclatura consistente em todo o sistema.
+
+==================================================
+9. SCANNER TEM QUE FUNCIONAR DE VERDADE
+=======================================
+
+O scanner não pode continuar decorativo ou quebrado.
+
+CORRIGIR DE FORMA REAL:
+
+* rota do scanner;
+* carregamento;
+* integração;
+* permissões de câmera;
+* responsividade;
+* loading;
+* timeout;
+* erro de rede;
+* retorno vazio;
+* erro de processamento;
+* renderização do resultado;
+* experiência mobile-first;
+* fallback honesto.
+
+SE FOR IFRAME/EMBED/INTEGRAÇÃO EXTERNA:
+
+* revisar origem;
+* revisar carregamento;
+* revisar permissões;
+* revisar responsividade;
+* revisar disponibilidade;
+* revisar fallback.
+
+SE FOR MÓDULO INTERNO:
+
+* garantir fluxo ponta a ponta;
+* garantir UI reativa;
+* garantir uso real.
+
+OBJETIVO:
+o scanner deve ser utilizável e coerente com a promessa do produto.
+
+==================================================
+10. TODAS AS INTEGRAÇÕES DEVEM ESTAR REALMENTE IMPLEMENTADAS
+============================================================
+
+Esta plataforma precisa sair do estado de integração parcial, mockada ou decorativa.
+
+REVISAR, IMPLEMENTAR E ESTABILIZAR, CONFORME O QUE JÁ EXISTE NO PROJETO:
+
+* auth;
+* Supabase;
+* banco;
+* storage;
+* uploads;
+* scanner;
+* IA Atlas;
+* billing;
+* Stripe;
+* webhooks;
+* edge functions;
+* analytics;
+* eventuais APIs;
+* biblioteca;
+* módulos técnicos;
+* embeds externos;
+* endpoints configurados.
+
+INTEGRAÇÕES PRIORITÁRIAS A CONSIDERAR E ESTABILIZAR CONFORME A BASE ATUAL:
+
+* Stripe
+* PostHog
+* Sentry
+* OpenAI
+* Gemini
+* DeepL
+* PubMed
+* OpenAlex
+* Crossref
+* Semantic Scholar
+* Garmin
+* Google Fit
+* Strava
+
+NÃO:
+
+* não deixar botões sem efeito;
+* não manter integrações falsas;
+* não manter fluxo quebrado;
+* não fingir conexão real.
+
+PARA CADA INTEGRAÇÃO:
+
+* validar conexão;
+* validar chamada;
+* validar retorno;
+* validar loading;
+* validar tratamento de erro;
+* validar estado vazio;
+* validar experiência mobile;
+* validar se a interface reflete o estado real.
+
+SE NÃO FOR POSSÍVEL IMPLEMENTAR TUDO DE FORMA PLENA:
+
+* criar fallback honesto;
+* manter mensagens claras;
+* evitar experiência enganosa.
+
+==================================================
+11. UPLOADS, STORAGE E GOVERNANÇA DE CONTEÚDO
+=============================================
+
+Implementar estratégia de uploads por role e por tipo, sem bagunçar a base atual.
+
+ESTRUTURAR:
+
+* uploads autorais iniciais;
+* templates de prescrição;
+* biblioteca premium;
+* uploads do coach/personal;
+* uploads do admin;
+* anexos acadêmicos;
+* futura camada multimodal do scanner.
+
+APLICAR:
+
+* storage organizado por role e tipo;
+* limites por plano;
+* RLS por bucket/caminho;
+* auditoria mínima;
+* estados de progresso;
+* erro amigável;
+* estado vazio;
+* feedback claro de sucesso/falha.
+
+GOVERNANÇA DE CONTEÚDO:
+
+* conteúdo autoral e manifests como fonte primária para biblioteca, prescrição, anamnese e módulos acadêmicos;
+* evitar mistura desorganizada entre conteúdo autoral, uploads operacionais e material técnico.
+
+==================================================
+12. LIMPEZA TÉCNICA E ESTABILIZAÇÃO
+===================================
+
+Hardening técnico obrigatório, mas sem quebrar produção.
+
+FAZER:
+
+* corrigir instalação frágil;
+* alinhar versões críticas;
+* revisar package.json;
+* revisar lockfile;
+* garantir build previsível;
+* remover dependências problemáticas quando necessário;
+* estabilizar npm install/build.
+
+REMOVER DO REPOSITÓRIO FINAL:
+
+* .env real;
+* arquivos sensíveis indevidos;
+* código morto;
+* imports obsoletos;
+* mocks enganosos;
+* blocos vazios desnecessários;
+* trechos quebrados.
+
+CRIAR:
+
+* .env.example;
+* documentação mínima de ambiente;
+* documentação mínima de setup;
+* documentação mínima de deploy;
+* documentação mínima de admin;
+* documentação mínima das integrações principais.
+
+TYPESCRIPT:
+
+* reduzir radicalmente uso de any;
+* melhorar tipagem de roles, planos, usuários, scanner, billing e uploads;
+* melhorar tipagem de hooks e páginas críticas;
+* melhorar tipagem de integrações.
+
+LINT:
+
+* corrigir erros críticos;
+* reduzir warnings relevantes;
+* preservar estabilidade;
+* evitar gambiarras.
+
+==================================================
+13. NAVEGAÇÃO, MOBILE, WEB E EXPERIÊNCIA PREMIUM
+================================================
+
+A experiência deve ser excelente no mobile e muito sólida no desktop.
+
+OBRIGATÓRIO:
+
+* mobile-first radical;
+* lógica app-first em toda decisão de UX;
+* bottom navigation consistente;
+* tabs bem resolvidas;
+* ações rápidas acessíveis;
+* formulários funcionais no celular;
+* tabelas complexas convertidas em listas/cards responsivos;
+* sem telas quebradas;
+* sem overflow ruim;
+* sem componentes desalinhados;
+* sem excesso de fricção.
+
+NO DESKTOP:
+
+* sidebar robusta;
+* leitura confortável;
+* gestão ampliada;
+* operação administrativa mais rica;
+* biblioteca e análises bem resolvidas.
+
+A experiência deve parecer:
+
+* app premium real;
+* software coeso;
+* produto de uso recorrente;
+* sistema confiável para profissionais.
+
+==================================================
+14. COPY, POSICIONAMENTO E COMUNICAÇÃO
+======================================
+
+A copy da plataforma deve refletir claramente o posicionamento real.
+
+DEIXAR CLARO QUE:
+
+* a Nexus é uma plataforma para personal trainers;
+* ela ajuda o profissional a cuidar melhor dos seus alunos;
+* ela também é um ecossistema acadêmico e técnico;
+* ela une prática profissional com atualização científica;
+* ela oferece recursos premium para performance profissional.
+
+PARA O ALUNO:
+
+* comunicação simples, direta e prática.
+
+PARA O PROFISSIONAL:
+
+* comunicação mais densa, técnica e valiosa.
+
+REVISAR:
+
+* dashboard;
+* pricing;
+* onboarding;
+* CTAs;
+* descrições de módulos;
+* menus;
+* textos da biblioteca;
+* textos do Atlas;
+* textos do scanner;
+* mensagens contextuais por role.
+
+==================================================
+15. FLUXOS QUE DEVEM FUNCIONAR SEM FALHAS ÓBVIAS
+================================================
+
+Garantir funcionamento real de:
+
+* login;
+* cadastro;
+* sessão;
+* logout;
+* dashboard por role;
+* área admin;
+* área do personal;
+* área do aluno;
+* uploads;
+* library;
+* scanner;
+* Atlas / IA;
+* anamnese;
+* prescrição;
+* training;
+* billing;
+* planos;
+* checkout;
+* navegação mobile;
+* navegação desktop;
+* integrações;
+* loading states;
+* estados de erro;
+* fallbacks.
+
+==================================================
+16. QUALIDADE FINAL ESPERADA
+============================
+
+Resultado desejado:
+
+* versão premium endurecida;
+* base estável;
+* build funcional;
+* segurança reforçada;
+* dashboards por role reais;
+* personal trainer como foco central;
+* aluno com experiência simples e free plan;
+* onboarding inteligente;
+* workflow operacional do personal incorporado;
+* scanner funcionando;
+* integrações realmente implementadas;
+* pricing revisado;
+* navegação app-first real;
+* sem branding antigo;
+* sem regressões;
+* sem simplificações desnecessárias;
+* pronta para GitHub;
+* pronta para Vercel;
+* pronta para Replit;
+* pronta para continuidade séria em produção.
+
+==================================================
+17. REGRA FINAL DE IMPLEMENTAÇÃO
+================================
+
+Sempre que houver dúvida entre reescrever demais ou consolidar melhor a base existente, escolher consolidar melhor a base existente.
+
+Sempre que houver dúvida entre desktop-first e app-first, escolher app-first.
+
+Sempre que houver dúvida entre visual bonito e fluxo utilizável, escolher fluxo utilizável com visual premium.
+
+Sempre que houver dúvida entre mock decorativo e integração real, escolher integração real.
+
+ENTREGA FINAL DESEJADA:
+
+* projeto final endurecido dentro da base já existente;
+* sem regressões;
+* com personal trainer como foco central;
+* com aluno simplificado e plano free;
+* com preços atualizados;
+* com anual em todos os planos;
+* com scanner funcional;
+* com integrações funcionando;
+* com segurança e roles reforçados;
+* com documentação mínima atualizada;
+* com lógica app-first real;
+* pronto para deploy e evolução contínua em produção.
