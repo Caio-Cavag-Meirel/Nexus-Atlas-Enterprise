@@ -55,8 +55,21 @@ const PLAN_COLORS: Record<string, string> = {
 
 function ModuleCard({ item }: { item: typeof MODULES[0]["items"][0] }) {
   const navigate = () => {
-    if (item.id === "settings") router.push("/(tabs)/settings");
-    else if (item.id === "analytics") router.push("/(tabs)/analytics");
+    const routes: Record<string, string> = {
+      settings: "/(tabs)/settings",
+      analytics: "/(tabs)/analytics",
+      prescriptions: "/prescriptions",
+      library: "/library",
+      lab: "/lab",
+      billing: "/billing",
+      checkins: "/(tabs)/students",
+      anamnesis: "/(tabs)/students",
+      training: "/(tabs)/students",
+      academic: "/library",
+      performance: "/(tabs)/analytics",
+    };
+    const route = routes[item.id];
+    if (route) router.push(route as any);
   };
 
   return (
